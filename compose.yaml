@@ -6,12 +6,12 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       KC_HTTP_ENABLED: "true"
-      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_HOST_PORT:-8081}
       KC_SPI_THEME_CACHE_THEMES: "false"
       KC_SPI_THEME_CACHE_TEMPLATES: "false"
       KC_SPI_THEME_STATIC_MAX_AGE: "-1"
     ports:
-      - "8080:8080"
+      - "${KEYCLOAK_HOST_PORT:-8081}:8080"
     volumes:
       - ./keycloak/agrideep-realm.json:/opt/keycloak/data/import/agrideep-realm.json:ro
       - ./keycloak/themes/agrideep:/opt/keycloak/themes/agrideep:ro
@@ -55,7 +55,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/agrideep
       SPRING_DATASOURCE_USERNAME: agrideep
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-agrideep}
-      KEYCLOAK_ISSUER_URI: http://localhost:8080/realms/agrideep
+      KEYCLOAK_ISSUER_URI: http://localhost:${KEYCLOAK_HOST_PORT:-8081}/realms/agrideep
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/agrideep/protocol/openid-connect/certs
       KEYCLOAK_API_AUDIENCE: agrideep-api
       RABBITMQ_HOST: rabbitmq

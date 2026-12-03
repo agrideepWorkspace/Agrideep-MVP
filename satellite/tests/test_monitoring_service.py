@@ -7,11 +7,13 @@ from typing import Any
 
 import numpy as np
 import rasterio
+from PIL import Image
 from rasterio.transform import from_origin
 
 from agrideep_satellite.config import Settings
 from agrideep_satellite.services.monitoring_service import run_monitoring
 from agrideep_satellite.visualization.raster_maps import render_latest_index_map
+from agrideep_satellite.visualization.overlays import generate_overlays
 from run_analysis import main
 
 
@@ -54,7 +56,31 @@ class ValidObservationProvider:
             "scene_cloud_pct": 8.0,
             "acquired_at": "2020-03-15T10:00:00+00:00",
         }
-        return {"observations": [observation], "index_geotiffs": [], "warnings": []}
+        geotiff_paths = []
+        for index_name, values in (
+            ("ndvi", [[0.2, 0.4], [0.6, 0.8]]),
+            ("ndmi", [[-0.2, 0.0], [0.2, 0.4]]),
+        ):
+            raster_path = output_dir / f"{index_name}_20200315_synthetic.tif"
+            with rasterio.open(
+                raster_path,
+                "w",
+                driver="GTiff",
+                width=2,
+                height=2,
+                count=1,
+                dtype="float32",
+                crs="EPSG:32632",
+                transform=from_origin(500_000, 4_000_000, 20, 20),
+                nodata=-9999,
+            ) as dataset:
+                dataset.write(np.array(values, dtype=np.float32), 1)
+            geotiff_paths.append(str(raster_path))
+        return {
+            "observations": [observation],
+            "index_geotiffs": geotiff_paths,
+            "warnings": [],
+        }
 
 
 def test_no_imagery_creates_explicit_empty_artifacts_without_fake_observations(
@@ -135,6 +161,12 @@ def test_valid_mock_observation_creates_statistics_csv_and_pdf(
     assert result["summary"]["ndvi_mean"] == 0.4
     assert result["summary"]["n_valid"] == 1
     assert (artifact_dir / "monitoring-report.pdf").read_bytes().startswith(b"%PDF-")
+    overlays = result["artifacts"]["overlays"]
+    assert {overlay["index"] for overlay in overlays} == {"ndvi", "ndmi"}
+    for overlay in overlays:
+        assert len(overlay["coordinates"]) == 4
+        assert (artifact_dir.parent / overlay["png"]).is_file()
+        assert (artifact_dir.parent / overlay["meta"]).is_file()
     with (artifact_dir / "observations.csv").open(
         newline="", encoding="utf-8"
     ) as csv_file:
@@ -190,3 +222,42 @@ def test_index_map_renders_from_a_geotiff(tmp_path: Path) -> None:
     render_latest_index_map([raster_path], "ndvi", destination)
 
     assert destination.read_bytes().startswith(b"\x89PNG")
+
+
+def test_overlay_is_transparent_outside_parcel_boundary(tmp_path: Path) -> None:
+    raster_path = tmp_path / "ndvi_20200315_synthetic.tif"
+    with rasterio.open(
+        raster_path,
+        "w",
+        driver="GTiff",
+        width=4,
+        height=4,
+        count=1,
+        dtype="float32",
+        crs="EPSG:4326",
+        transform=from_origin(10, 36, 0.001, 0.001),
+        nodata=-9999,
+    ) as dataset:
+        dataset.write(np.full((4, 4), 0.5, dtype=np.float32), 1)
+
+    geometry = {
+        "type": "Polygon",
+        "coordinates": [[
+            [10, 36],
+            [10.002, 36],
+            [10.002, 35.996],
+            [10, 35.996],
+            [10, 36],
+        ]],
+    }
+    overlays = generate_overlays(
+        [raster_path],
+        [{"date": "2020-03-15", "image_id": "synthetic"}],
+        tmp_path,
+        geometry,
+    )
+
+    with Image.open(overlays[0]["png"]) as image:
+        alpha = np.asarray(image)[:, :, 3]
+    assert np.any(alpha == 0)
+    assert np.any(alpha > 0)

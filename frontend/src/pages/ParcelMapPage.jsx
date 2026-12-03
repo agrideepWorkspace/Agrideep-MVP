@@ -86,9 +86,17 @@ function ParcelMapPage() {
       <div className={styles.page}>
         <section className={styles.notice}>
           <h1>{current.parcel.name}</h1>
-          <p>No clear satellite dates yet. Run an analysis for this parcel first.</p>
+          <p>
+            This is the saved parcel boundary on satellite imagery. Run an analysis to add
+            dated NDVI and NDMI observations.
+          </p>
           <Link className={styles.button} to={`/analysis/${parcelId}`}>Start analysis</Link>
         </section>
+        <OverlayMap
+          geometry={current.parcel.geometry}
+          overlay={null}
+          label="Satellite imagery · no analysis observations yet"
+        />
       </div>
     )
   }
@@ -168,8 +176,8 @@ function ParcelMapPage() {
 
       {showMissingNotice && (
         <p className={styles.warning} role="status">
-          No image for this date and layer. If every date shows this, check the field names in
-          src/api/observations.js against the API response.
+          No image overlay is available for this date and layer. Run a new analysis or choose
+          another date.
         </p>
       )}
 

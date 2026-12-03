@@ -229,6 +229,12 @@ function AnalysisDashboardPage() {
                   >
                     Open parcel
                   </Link>
+                  <Link
+                    className={styles.actionLink}
+                    to={`/map/${encodeURIComponent(savedParcel.id)}`}
+                  >
+                    Open 2D map
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -251,7 +257,12 @@ function AnalysisDashboardPage() {
             {Number(parcel.areaHa).toFixed(2)} ha · {Number(parcel.perimeterM).toLocaleString()} m perimeter
           </p>
         </div>
-        <Link className={styles.actionLink} to="/analysis">All parcels</Link>
+        <div className={styles.siteHeaderRight}>
+          <Link className={styles.actionLink} to={`/map/${encodeURIComponent(parcel.id)}`}>
+            Open 2D map
+          </Link>
+          <Link className={styles.actionLink} to="/analysis">All parcels</Link>
+        </div>
       </header>
 
       <section className={styles.analysisFormSection}>

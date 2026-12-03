@@ -62,7 +62,7 @@ def export_index_geotiff(
     if isinstance(ee_exception, type):
         expected_errors += (ee_exception,)
     try:
-        url = prepared.select(index_name).getDownloadURL(
+        url = prepared.select(index_name).clip(geometry).getDownloadURL(
             {
                 "name": safe_name,
                 "scale": scale,

@@ -10,7 +10,7 @@ From the repository root, copy `.env.example` to `.env`, configure Earth Engine 
 docker compose up --build
 ```
 
-This starts PostgreSQL/PostGIS, RabbitMQ, Keycloak at `http://localhost:8080`, the API at `http://localhost:8000`, and one Python satellite worker. The development realm is imported from `../keycloak/agrideep-realm.json`; it enables self-registration, defines the public frontend client, and uses the AgriDeep Keycloak login theme in `../keycloak/themes/agrideep`. The default host ports are PostgreSQL `5433`, RabbitMQ `5673`, and RabbitMQ management `15673`. Database data and analysis artifacts persist in Docker volumes. `docker compose down -v` removes those volumes and their data.
+This starts PostgreSQL/PostGIS, RabbitMQ, Keycloak at `http://localhost:8081` by default, the API at `http://localhost:8000`, and one Python satellite worker. Set `KEYCLOAK_HOST_PORT` in `.env` to override the Keycloak host port. The development realm is imported from `../keycloak/agrideep-realm.json`; it enables self-registration, defines the public frontend client, and uses the AgriDeep Keycloak login theme in `../keycloak/themes/agrideep`. The default host ports are PostgreSQL `5433`, RabbitMQ `5673`, and RabbitMQ management `15673`. Database data and analysis artifacts persist in Docker volumes. `docker compose down -v` removes those volumes and their data.
 
 Set `EE_PROJECT` in `.env`. For a service account, put the private key at `secrets/earth-engine.json`, set `GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/earth-engine.json`, and ensure the Earth Engine API is enabled for the project. The `secrets/` directory is ignored by Git. Without valid credentials, analysis jobs fail with an explicit worker error; they do not return sample satellite data.
 
@@ -66,8 +66,8 @@ Create a job with:
 | `SERVER_PORT` | `8000` | HTTP port. |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/agrideep` | PostgreSQL/PostGIS connection. |
 | `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | `agrideep`, `agrideep` | Database credentials. |
-| `KEYCLOAK_ISSUER_URI` | `http://localhost:8080/realms/agrideep` | Expected token issuer. |
-| `KEYCLOAK_JWK_SET_URI` | `http://localhost:8080/realms/agrideep/protocol/openid-connect/certs` | Keycloak signing keys endpoint. |
+| `KEYCLOAK_ISSUER_URI` | `http://localhost:8081/realms/agrideep` | Expected token issuer. |
+| `KEYCLOAK_JWK_SET_URI` | `http://localhost:8081/realms/agrideep/protocol/openid-connect/certs` | Keycloak signing keys endpoint. |
 | `KEYCLOAK_API_AUDIENCE` | `agrideep-api` | Required access-token audience. |
 | `RABBITMQ_HOST`, `RABBITMQ_PORT` | `localhost`, `5672` | RabbitMQ connection. |
 | `RABBITMQ_USERNAME`, `RABBITMQ_PASSWORD` | `agrideep`, `agrideep` | RabbitMQ credentials. |

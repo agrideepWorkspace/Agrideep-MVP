@@ -10,7 +10,7 @@ Copy `.env.example` to `.env`, set `EE_PROJECT`, and configure an Earth Engine s
 docker compose up --build
 ```
 
-Open the frontend using `cd frontend; npm run dev`. The stack exposes the Spring API on `http://localhost:8000`, RabbitMQ management on `http://localhost:15673`, PostgreSQL on `localhost:5433`, and persists parcels and analysis artifacts in Docker volumes. Jobs without valid Earth Engine access fail explicitly; the system never substitutes sample satellite observations.
+Open the frontend using `cd frontend; npm run dev`. The stack exposes Keycloak on `http://localhost:8081`, the Spring API on `http://localhost:8000`, RabbitMQ management on `http://localhost:15673`, PostgreSQL on `localhost:5433`, and persists parcels and analysis artifacts in Docker volumes. Jobs without valid Earth Engine access fail explicitly; the system never substitutes sample satellite observations.
 
 Set `GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/earth-engine.json` in `.env` and put the corresponding key at `secrets/earth-engine.json` for service-account authentication. Never commit the key file.
 

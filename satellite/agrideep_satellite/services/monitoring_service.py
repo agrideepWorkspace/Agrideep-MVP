@@ -21,6 +21,7 @@ from ..validation import MonitoringRequest
 from ..validation import validate_monitoring_request
 from ..visualization.charts import render_timeseries_chart
 from ..visualization.maps import render_orchard_map
+from ..visualization.overlays import generate_overlays
 from ..visualization.raster_maps import render_latest_index_map
 
 logger = logging.getLogger(__name__)
@@ -132,6 +133,7 @@ def run_monitoring(
             output_relative(Path(path))
             for path in provider_result.get("index_geotiffs", [])
         ],
+        "overlays": [],
     }
 
     boundary_feature = {
@@ -153,6 +155,20 @@ def run_monitoring(
     )
     geotiff_paths = [
         Path(path) for path in provider_result.get("index_geotiffs", [])
+    ]
+    overlays = generate_overlays(
+        geotiff_paths,
+        observations,
+        artifact_dir,
+        request.boundary.geojson,
+    )
+    artifact_paths["overlays"] = [
+        {
+            **overlay,
+            "png": output_relative(Path(overlay["png"])),
+            "meta": output_relative(Path(overlay["meta"])),
+        }
+        for overlay in overlays
     ]
     for index_name in ("ndvi", "ndmi"):
         render_latest_index_map(
