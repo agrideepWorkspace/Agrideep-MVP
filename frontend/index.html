@@ -2,47 +2,82 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!--
-      VIEWPORT META TAG
-      This tells the browser: "Don't zoom out on mobile. Use the device width as the page width."
-      Without this, mobile browsers would render the page as if it were a desktop, then zoom out.
-      width=device-width  → page width = device screen width
-      initial-scale=1.0   → start at 100% zoom (no auto-zoom)
-    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO: appears in browser tabs and Google search results -->
-    <title>AgriDeep | Orchard monitoring</title>
-    <meta name="description" content="AgriDeep MVP: satellite monitoring of olive orchards. Draw parcels, analyze Sentinel-2 NDVI/NDMI imagery, and download spatial reports." />
+    <title>AgriDeep — Olive Orchard Satellite Monitoring (NDVI/NDMI)</title>
+    <meta
+      name="description"
+      content="Draw olive parcel boundaries, analyze cloud-masked Sentinel-2 NDVI and NDMI imagery, compare dates in 2D, and download PDF reports with AgriDeep."
+    />
+    <meta name="robots" content="index, follow" />
 
     <link rel="icon" type="image/svg+xml" href="/agrideep-mark.svg" />
+    <link rel="canonical" href="https://www.agrideep.tn/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.agrideep.tn/" />
+    <link rel="alternate" hreflang="en" href="https://www.agrideep.tn/en" />
+    <link rel="alternate" hreflang="fr" href="https://www.agrideep.tn/fr" />
+    <link rel="alternate" hreflang="es" href="https://www.agrideep.tn/es" />
+    <link rel="alternate" hreflang="ar" href="https://www.agrideep.tn/ar" />
 
-    <!--
-      GOOGLE FONTS: loads the "Inter" font family from Google's CDN.
-      Inter is a clean, modern sans-serif font — perfect for dashboards.
-      display=swap means: show system font first (fast), then swap to Inter when loaded.
-    -->
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AgriDeep" />
+    <meta property="og:title" content="AgriDeep — Olive Orchard Satellite Monitoring (NDVI/NDMI)" />
+    <meta
+      property="og:description"
+      content="Monitor olive orchard canopy vigor (NDVI) and water stress (NDMI) using Copernicus Sentinel-2 imagery across Tunisia, Spain, and the Mediterranean."
+    />
+    <meta property="og:image" content="/og-agrideep.jpg" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AgriDeep — Olive Orchard Satellite Monitoring (NDVI/NDMI)" />
+    <meta
+      name="twitter:description"
+      content="Draw parcel boundaries, screen Sentinel-2 NDVI and NDMI moisture trends, and export spatial PDF reports for olive groves."
+    />
+    <meta name="twitter:image" content="/og-agrideep.jpg" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json" id="agrideep-ld-json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "AgriDeep",
+            "url": "https://www.agrideep.tn",
+            "description": "Precision agriculture and Sentinel-2 satellite intelligence platform focused on Mediterranean olive farming in Tunisia and Spain."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "AgriDeep",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://www.agrideep.tn",
+            "description": "Geospatial olive parcel mapping, cloud-masked Sentinel-2 NDVI and NDMI monitoring, 2D multi-date comparison, and downloadable PDF monitoring reports.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "areaServed": ["Tunisia", "Spain", "Mediterranean"]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <!--
-      THE REACT MOUNT POINT
-      This <div id="root"> is where React will inject your entire application.
-      At startup, this div is empty. React takes over and fills it with your components.
-      Think of it as the "socket" that React plugs into.
-    -->
     <div id="root"></div>
-
-    <!--
-      SCRIPT MODULE: loads our React app entry point (src/main.jsx).
-      type="module" enables modern ES Modules (import/export syntax).
-      Vite's dev server handles this automatically during development.
-    -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

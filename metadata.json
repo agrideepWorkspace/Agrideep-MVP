@@ -1,0 +1,5 @@
+{
+  "name": "AgriDeep",
+  "description": "AgriDeep MVP: satellite monitoring of olive orchards. Draw parcels, analyze Sentinel-2 NDVI/NDMI imagery, and download spatial reports.",
+  "requestFramePermissions": []
+}

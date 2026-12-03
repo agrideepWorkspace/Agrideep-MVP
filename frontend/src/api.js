@@ -1,7 +1,9 @@
 import { authorizedFetch } from './auth.js'
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000')
-  .replace(/\/+$/, '')
+const configuredBase = import.meta.env.VITE_API_BASE_URL
+export const API_BASE_URL = (
+  configuredBase && !configuredBase.includes('localhost:8000') ? configuredBase : '/api'
+).replace(/\/+$/, '')
 
 // Calls the Spring API and returns the parsed JSON body. Failed requests throw an Error
 // carrying the API's {"error": {"message": ...}} text, which the pages show to the user.

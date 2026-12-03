@@ -1,7 +1,9 @@
 import { authorizedFetch } from '../auth.js'
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000')
-  .replace(/\/+$/, '')
+const configuredBase = import.meta.env.VITE_API_BASE_URL
+const API_BASE_URL = (
+  configuredBase && !configuredBase.includes('localhost:8000') ? configuredBase : '/api'
+).replace(/\/+$/, '')
 
 async function request(path, options = {}) {
   const response = await authorizedFetch(`${API_BASE_URL}${path}`, options)

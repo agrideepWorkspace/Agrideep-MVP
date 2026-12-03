@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /en
+Allow: /fr
+Allow: /es
+Allow: /ar
+Disallow: /api/
+Disallow: /parcels/
+Disallow: /analysis/
+Disallow: /map/
+Disallow: /report/
+
+Sitemap: https://www.agrideep.tn/sitemap.xml

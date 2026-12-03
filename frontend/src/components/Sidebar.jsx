@@ -18,7 +18,7 @@
 //   ✅ CSS Modules — scoped class names
 // ============================================================
 
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 // NavLink is like <a href> but React-Router-aware.
 // It automatically adds an "active" class when its href matches the current URL.
 // This lets us highlight the currently selected nav item without any manual state.
@@ -92,12 +92,12 @@ function Sidebar() {
   return (
     <aside className={styles.sidebar}>
       {/* LOGO SECTION */}
-      <div className={styles.logo}>
+      <Link to="/" className={styles.logo} title="Back to AgriDeep home">
         <div className={styles.logoIcon}>
           <IconLeaf size={20} />
         </div>
         <span className={styles.logoText}>AgriDeep</span>
-      </div>
+      </Link>
 
       {/* NAVIGATION */}
       <nav className={styles.nav}>
